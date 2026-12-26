@@ -136,7 +136,12 @@ export async function handleWebhook(request, ownerUid, botToken, secretToken) {
         if (!response.ok) {
             await copyMessage();
         }
-
+        if (senderUid !== ownerUid) {
+        await postToTelegramApi(botToken, 'sendMessage', {
+        chat_id: message.chat.id,
+        text: '好的，消息已收到，我会尽快通知主人。'
+            });
+        }
         return new Response('OK');
     } catch (error) {
         console.error('Error handling webhook:', error);
